@@ -1,102 +1,121 @@
-import Image from "next/image";
-
-export default function Home() {
+// src/app/page.tsx
+export default function FinanceDashboard() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-white text-gray-800">
+      {/* Header */}
+      <header className="bg-gradient-to-r from-blue-700 to-green-600 text-white shadow-md sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
+          <h1 className="text-2xl font-bold">FinanceTrack</h1>
+          <nav className="space-x-6 font-medium">
+            <a href="#" className="hover:text-yellow-300">Home</a>
+            <a href="#" className="hover:text-yellow-300">Features</a>
+            <a href="#" className="hover:text-yellow-300">Plans</a>
+            <a href="#" className="hover:text-yellow-300">Contact</a>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </header>
+
+      {/* Hero Banner (Pic 1 with overlay) */}
+      <section className="relative">
+        <img
+          src="a.jpg"
+          alt="Finance Banner"
+          className="w-full h-[400px] object-cover"
+        />
+        <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-center px-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-white drop-shadow-lg">
+            Take Control of Your Finances
+          </h2>
+          <p className="mt-4 text-lg text-gray-200 max-w-2xl">
+            Track expenses, set budgets, and save smarter with FinanceTrack.
+          </p>
+          <button className="mt-6 px-6 py-3 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-400 transition">
+            Get Started Free
+          </button>
+        </div>
+      </section>
+
+      {/* Features (step-like layout) */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h3 className="text-3xl font-bold text-center text-blue-700 mb-12">
+          Why FinanceTrack?
+        </h3>
+        <div className="flex flex-col md:flex-row justify-between gap-8">
+          <div className="flex-1 text-center p-6 bg-gray-50 rounded-xl shadow-md hover:shadow-lg transition">
+            <h4 className="text-xl font-semibold text-green-600">📊 Track Spending</h4>
+            <p className="text-gray-600 mt-2">
+              Log every expense and watch your daily, weekly, and monthly flow.
+            </p>
+          </div>
+          <div className="flex-1 text-center p-6 bg-gray-50 rounded-xl shadow-md hover:shadow-lg transition">
+            <h4 className="text-xl font-semibold text-green-600">💳 Control Budgets</h4>
+            <p className="text-gray-600 mt-2">
+              Set budgets by category and receive alerts before you overspend.
+            </p>
+          </div>
+          <div className="flex-1 text-center p-6 bg-gray-50 rounded-xl shadow-md hover:shadow-lg transition">
+            <h4 className="text-xl font-semibold text-green-600">💡 Save Smarter</h4>
+            <p className="text-gray-600 mt-2">
+              AI-driven insights to grow your savings and reduce unnecessary costs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Preview (Pic 2, text right) */}
+      <section className="bg-gray-50 py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+          <img
+            src="b.jpg"
+            alt="Dashboard Preview"
+            className="w-full h-72 object-cover rounded-lg shadow-lg"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+          <div>
+            <h3 className="text-2xl font-bold text-blue-700 mb-4">Smart Dashboard</h3>
+            <p className="text-gray-700 leading-relaxed">
+              All your financial data in one clean dashboard. Analyze income, 
+              expenses, and savings at a glance with interactive reports.
+            </p>
+            <button className="mt-6 px-5 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-600 transition">
+              View Demo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Mobile App (Pic 3, text left) */}
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h3 className="text-2xl font-bold text-blue-700 mb-4">Finance on the Go</h3>
+            <p className="text-gray-700">
+              Access your accounts anywhere with our mobile app. Track transactions 
+              in real time and stay in control no matter where you are.
+            </p>
+            <button className="mt-6 px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-400 transition">
+              Download App
+            </button>
+          </div>
+          <img
+            src="c.jpg"
+            alt="Mobile App"
+            className="w-full h-72 object-cover rounded-lg shadow-lg"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="bg-gradient-to-r from-blue-700 to-green-600 text-center py-12 text-white">
+        <h3 className="text-2xl font-bold">Ready to Manage Your Money Smarter?</h3>
+        <p className="mt-2">Sign up today and take the first step to financial freedom.</p>
+        <button className="mt-4 px-6 py-3 bg-white text-blue-700 font-semibold rounded-lg hover:bg-gray-200 transition">
+          Sign Up Free
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 text-center p-4">
+        © 2025 FinanceTrack. All rights reserved.
       </footer>
     </div>
   );
